@@ -656,5 +656,21 @@ export const products = [
       "apparel",
       "mens"
     ]
+  },
+  {
+    id: "khfoho923r9ujoij293u9uvenoiefhih",
+    image: "images/products/WhatsApp Image 2025-09-19 at 16.01.47_9f15f2f8.jpg",
+    name: "Noorul Absar J - Comedy Piece",
+    rating: {
+      stars: 5,
+      count: 315
+    },
+    priceCents: 24000000,
+    keywords: [
+      "comedy piece",
+      "toy",
+      "boy",
+      "baby"
+    ]
   }
 ];
