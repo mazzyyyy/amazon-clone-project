@@ -4,7 +4,7 @@ export function renderCheckoutHeader(){
 
   let cartQuantity = 0;
   cart.forEach((cartItem) => {
-    cartQuantity = cartItem.quantity
+    cartQuantity += cartItem.quantity
   })
 
   const checkoutHeaderHTML = `
@@ -19,7 +19,7 @@ export function renderCheckoutHeader(){
 
         <div class="checkout-header-middle-section">
           Checkout (<a class="return-to-home-link js-return-to-home-link"
-            href="amazon.html">${cartQuantity} items</a>)
+            href="amazon.html"> ${cartQuantity} items</a>)
         </div>
 
         <div class="checkout-header-right-section">
