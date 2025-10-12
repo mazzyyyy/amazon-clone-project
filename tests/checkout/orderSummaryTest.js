@@ -1,6 +1,5 @@
 import { renderOrderSummary } from "../../scripts/checkout/orderSummary.js";
 import {cart, loadFromStorage} from '../../data/cart.js';
-import { beforeEach } from "node:test";
 
 
 describe('test suite : renderOrderSummary', () => {
