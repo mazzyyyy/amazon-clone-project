@@ -33,6 +33,25 @@ class Product {
   getPrice() {
     return `$${formatCurrency(this.priceCents)}`
   }
+
+    extraInfoHTML () {
+    return '';
+  }
+}
+
+class Clothing extends Product{
+  sizeChartLink;
+
+  constructor (productDetails) {
+    super(productDetails);
+    this.sizeChartLink = productDetails.sizeChartLink
+  }
+
+  extraInfoHTML () {
+    return `
+    <a href="${this.sizeChartLink}" target="_blank">Size chart</a>
+    `
+  }
 }
 
 export const products = [
@@ -693,25 +712,10 @@ export const products = [
       "apparel",
       "mens"
     ]
-  },
-  {
-    id: "khfoho923r9ujoij293u9uvenoiefhih",
-    image: "images/products/WhatsApp Image 2025-09-19 at 16.01.47_9f15f2f8.jpg",
-    name: "Noorul Absar J - Comedy Piece",
-    rating: {
-      stars: 5,
-      count: 315
-    },
-    priceCents: 24000000,
-    keywords: [
-      "comedy piece",
-      "toy",
-      "boy",
-      "baby"
-    ]
   }
 ].map((productDetails) => {
+  if (productDetails.type === 'clothing') {
+    return new Clothing(productDetails)
+  }
   return new Product(productDetails)
 });
-
-console.log(products)
