@@ -5,7 +5,7 @@ class Cart {
   #localStorageKey;
 
   constructor(localStorageKey) {
-    this.localStorageKey = localStorageKey
+    this.#localStorageKey = localStorageKey
     this.#loadFromStorage();
   }
 
@@ -28,7 +28,7 @@ class Cart {
     localStorage.setItem(this.#localStorageKey,JSON.stringify(this.cartItems));
   }
 
-  addToCart (productId){
+  addToCart (productId,quantity){
     let matchingItem;
 
       this.cartItems.forEach((cartItem)=>{
@@ -38,12 +38,12 @@ class Cart {
       })
 
       if (matchingItem){
-        matchingItem.quantity += 1
+        matchingItem.quantity += quantity
       }
       else{
         this.cartItems.push({
         productId: productId,
-        quantity : 1,
+        quantity : quantity,
         deliveryOptionId : '1'
         
       })
@@ -116,7 +116,7 @@ class Cart {
 
 }
 
-const cart = new Cart('cart-oop')
+export const cart = new Cart('cart')
 const businessCart = new Cart('cart-business')
 
 console.log(cart)
