@@ -28,7 +28,7 @@ class Cart {
     localStorage.setItem(this.#localStorageKey,JSON.stringify(this.cartItems));
   }
 
-  addToCart (productId,quantity){
+  addToCart (productId,quantity =1){
     let matchingItem;
 
       this.cartItems.forEach((cartItem)=>{

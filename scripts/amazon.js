@@ -71,9 +71,7 @@ updateCartQuantity();
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', ()=>{
     const productId = button.dataset.productId;
-        const productContainer = button.closest('.product-container');
-    const quantitySelect = productContainer.querySelector('select');
-    const quantity = Number(quantitySelect.value);
+    const quantity = Number(button.closest('.product-container').querySelector('select').value);
     cart.addToCart(productId, quantity);
     updateCartQuantity();
   })
