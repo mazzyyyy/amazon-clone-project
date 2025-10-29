@@ -73,7 +73,7 @@ export class Appliance extends Product {
 }
 
 export let products = [];
-export function loadProducts (fun) {
+export function loadProducts(fun) {
   const xhr = new XMLHttpRequest()
 
   xhr.addEventListener('load', () => {
@@ -86,7 +86,6 @@ export function loadProducts (fun) {
       }
       return new Product(productDetails)
     });
-
     console.log('load products')
     fun();
   })
@@ -94,7 +93,6 @@ export function loadProducts (fun) {
   xhr.open('GET', 'https://supersimplebackend.dev/products')
   xhr.send()
 }
-loadProducts();
 
 /*
 export const products = [
