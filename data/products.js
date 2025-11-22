@@ -73,6 +73,11 @@ export class Appliance extends Product {
 }
 
 export let products = [];
+
+function loadProductsFetch () {
+  fetch('https://supersimplebackend.dev/products')
+}
+
 export function loadProducts(fun) {
   const xhr = new XMLHttpRequest()
 
